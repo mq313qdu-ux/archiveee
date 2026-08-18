@@ -1,0 +1,6 @@
+{
+  "name": "أرشيف رسائل الطلاب | 2025–2026",
+  "description": "أرشيف رقمي تفاعلي يوثّق رسائل وكلمات التقدير من الطلاب خلال المرحلتين الأولى والثانية (2025–2026).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
