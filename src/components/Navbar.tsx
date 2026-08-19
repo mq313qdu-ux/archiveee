@@ -3,12 +3,14 @@ import {
   Sparkles, 
   Search, 
   Shuffle, 
-  Bookmark
+  Bookmark,
+  Eye
 } from 'lucide-react';
 
 interface NavbarProps {
   totalCount: number;
   onSurpriseClick: () => void;
+  onOpenMemoryMode: () => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
 }
@@ -16,6 +18,7 @@ interface NavbarProps {
 export function Navbar({
   totalCount,
   onSurpriseClick,
+  onOpenMemoryMode,
   searchQuery,
   onSearchChange,
 }: NavbarProps) {
@@ -51,7 +54,7 @@ export function Navbar({
           </div>
 
           {/* Right Action Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             
             {/* Search Input Button */}
             <div className="relative">
@@ -86,10 +89,20 @@ export function Navbar({
                   title="البحث برقم الرسالة"
                 >
                   <Search className="w-3.5 h-3.5 text-neutral-400" />
-                  <span className="hidden sm:inline">بحث برقم الرسالة</span>
+                  <span className="hidden sm:inline">بحث</span>
                 </button>
               )}
             </div>
+
+            {/* Memory Mode Button */}
+            <button
+              onClick={onOpenMemoryMode}
+              className="p-2 sm:px-3 sm:py-2 rounded-xl bg-neutral-900/80 hover:bg-neutral-800 text-neutral-300 hover:text-amber-300 border border-neutral-800 flex items-center gap-1.5 text-xs transition-colors"
+              title="تفعيل الوضع الهادئ (Memory Mode)"
+            >
+              <Eye className="w-3.5 h-3.5 text-amber-400/80" />
+              <span className="hidden md:inline">الوضع الهادئ</span>
+            </button>
 
             {/* Main "Surprise Me" Button */}
             <button

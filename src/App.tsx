@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { GallerySection } from './components/GallerySection';
 import { LightboxModal } from './components/LightboxModal';
 import { SurpriseModal } from './components/SurpriseModal';
+import { MemoryMode } from './components/MemoryMode';
 import { StatsAndClosing } from './components/StatsAndClosing';
 import { EasterEggModal } from './components/EasterEggModal';
 import { Footer } from './components/Footer';
@@ -21,6 +22,7 @@ export default function App() {
   const [activeMessageId, setActiveMessageId] = useState<number | null>(null);
   const [isSurpriseModalOpen, setIsSurpriseModalOpen] = useState(false);
   const [surpriseInitialId, setSurpriseInitialId] = useState(1);
+  const [isMemoryModeOpen, setIsMemoryModeOpen] = useState(false);
   const [isEasterEggOpen, setIsEasterEggOpen] = useState(false);
 
   // Toasts
@@ -74,7 +76,7 @@ export default function App() {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   };
 
-  // Surprise Me handler (Opens single focused surprise modal)
+  // Surprise Me handler
   const handleSurpriseClick = () => {
     const randomId = Math.floor(Math.random() * TOTAL_MESSAGES_COUNT) + 1;
     setSurpriseInitialId(randomId);
@@ -145,6 +147,7 @@ export default function App() {
       <Navbar
         totalCount={TOTAL_MESSAGES_COUNT}
         onSurpriseClick={handleSurpriseClick}
+        onOpenMemoryMode={() => setIsMemoryModeOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={(q) => {
           setSearchQuery(q);
@@ -196,13 +199,22 @@ export default function App() {
         />
       )}
 
-      {/* "Surprise Me with a Message" Focused Modal (No Navbar, pure single message focus) */}
+      {/* "Surprise Me with a Message" Focused Modal */}
       {isSurpriseModalOpen && (
         <SurpriseModal
           initialId={surpriseInitialId}
           totalCount={TOTAL_MESSAGES_COUNT}
           onClose={() => setIsSurpriseModalOpen(false)}
           onShare={(id) => handleShareMessage(id)}
+        />
+      )}
+
+      {/* Peaceful Memory Mode */}
+      {isMemoryModeOpen && (
+        <MemoryMode
+          messages={ALL_MESSAGES}
+          initialId={activeMessageId || 1}
+          onClose={() => setIsMemoryModeOpen(false)}
         />
       )}
 
