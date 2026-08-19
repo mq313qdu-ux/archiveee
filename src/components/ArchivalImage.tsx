@@ -48,13 +48,13 @@ export function ArchivalImage({ id, alt, className = '', priority = false, onLoa
 
         <div className="relative z-10 space-y-1">
           <div className="text-xs font-mono tracking-widest text-amber-400/80 uppercase">
-            ARCHIVE NO. {String(id).padStart(3, '0')}
+            DOCUMENT #{String(id).padStart(3, '0')}
           </div>
           <div className="text-sm font-medium text-neutral-200">
             رسالة رقم {id}
           </div>
           <div className="text-[11px] text-neutral-500 max-w-[200px] leading-relaxed mx-auto">
-            {id <= 47 ? 'المرحلة الأولى • 2025' : 'المرحلة الثانية • 2026'}
+            أرشيف الأثر النافع
           </div>
         </div>
 

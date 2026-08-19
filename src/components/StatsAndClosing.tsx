@@ -1,17 +1,14 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import { Award, BookOpen, Heart, Sparkles, ShieldCheck, ArrowUp } from 'lucide-react';
+import { ShieldCheck, ArrowUp, Sparkles } from 'lucide-react';
 
 interface StatsAndClosingProps {
   totalMessages: number;
-  favoritesCount: number;
   onOpenEasterEgg: () => void;
   onOpenMessage: (id: number) => void;
 }
 
 export function StatsAndClosing({
   totalMessages,
-  favoritesCount,
   onOpenEasterEgg,
   onOpenMessage,
 }: StatsAndClosingProps) {
@@ -31,17 +28,17 @@ export function StatsAndClosing({
   };
 
   return (
-    <section className="py-20 sm:py-28 border-t border-neutral-800/80 bg-gradient-to-b from-neutral-950 via-neutral-900/30 to-neutral-950 relative overflow-hidden">
+    <section className="py-16 sm:py-24 border-t border-neutral-800/80 bg-gradient-to-b from-neutral-950 via-neutral-900/30 to-neutral-950 relative overflow-hidden">
       
       {/* Decorative ambient background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-72 bg-amber-500/5 blur-3xl rounded-full pointer-events-none" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-12">
         
         {/* Authentic Archival Statistics */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
           
-          <div className="p-6 rounded-3xl bg-neutral-900/80 border border-neutral-800 text-center space-y-1">
+          <div className="w-44 sm:w-56 p-6 rounded-3xl bg-neutral-900/80 border border-neutral-800 text-center space-y-1">
             <span className="text-3xl sm:text-4xl font-black text-amber-400 font-mono block">
               {totalMessages}
             </span>
@@ -53,39 +50,15 @@ export function StatsAndClosing({
             </span>
           </div>
 
-          <div className="p-6 rounded-3xl bg-neutral-900/80 border border-neutral-800 text-center space-y-1">
+          <div className="w-44 sm:w-56 p-6 rounded-3xl bg-neutral-900/80 border border-neutral-800 text-center space-y-1">
             <span className="text-3xl sm:text-4xl font-black text-neutral-100 font-mono block">
-              2
+              100%
             </span>
             <span className="text-xs sm:text-sm font-semibold text-neutral-200 block font-display">
-              مرحلتان دراسيتان
+              وثائق أصلية
             </span>
             <span className="text-[11px] text-neutral-500 block">
-              الأولى والثانية
-            </span>
-          </div>
-
-          <div className="p-6 rounded-3xl bg-neutral-900/80 border border-neutral-800 text-center space-y-1">
-            <span className="text-2xl sm:text-3xl font-black text-neutral-100 font-mono block pt-1">
-              2025–2026
-            </span>
-            <span className="text-xs sm:text-sm font-semibold text-neutral-200 block font-display">
-              مسيرة عامين
-            </span>
-            <span className="text-[11px] text-neutral-500 block">
-              توثيق مستمر
-            </span>
-          </div>
-
-          <div className="p-6 rounded-3xl bg-neutral-900/80 border border-neutral-800 text-center space-y-1">
-            <span className="text-3xl sm:text-4xl font-black text-rose-400 font-mono block">
-              {favoritesCount}
-            </span>
-            <span className="text-xs sm:text-sm font-semibold text-neutral-200 block font-display">
-              رسائل في المفضلة
-            </span>
-            <span className="text-[11px] text-neutral-500 block">
-              محفوظة محليًا
+              أرشيف الأثر النافع
             </span>
           </div>
 
@@ -120,25 +93,25 @@ export function StatsAndClosing({
               مقتدى الكناني
             </span>
             <span className="text-xs text-neutral-500 font-mono">
-              2025 — 2026 • رحلة المرحلتين
+              أرشيف الأثر النافع
             </span>
           </div>
 
           {/* Quick jump to the final message (#94) */}
           <div className="pt-2">
             <button
-              onClick={() => onOpenMessage(94)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs transition-colors"
+              onClick={() => onOpenMessage(totalMessages)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs transition-colors border border-neutral-700/60"
             >
-              <Sparkles className="w-3 h-3 text-amber-400" />
-              <span>استعراض رسالة الختام رقم #094</span>
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span>استعراض رسالة الختام رقم #{String(totalMessages).padStart(3, '0')}</span>
             </button>
           </div>
 
         </div>
 
         {/* Back to top button */}
-        <div className="pt-6">
+        <div className="pt-4">
           <button
             onClick={scrollToTop}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-neutral-200 border border-neutral-800 text-xs font-medium transition-colors"

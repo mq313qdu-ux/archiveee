@@ -9,35 +9,28 @@ import {
   Maximize, 
   Minimize, 
   RotateCcw, 
-  Heart, 
   Share2, 
   Play, 
   Pause,
-  Sparkles,
-  Layers,
-  Clock
+  Layers
 } from 'lucide-react';
 import { MessageItem } from '../types';
 import { ArchivalImage } from './ArchivalImage';
-import { getMessageImagePath, getMessageEncodedPath } from '../data/messages';
+import { getMessageImagePath } from '../data/messages';
 
 interface LightboxModalProps {
   activeMessage: MessageItem | null;
   messages: MessageItem[];
-  favorites: number[];
   onClose: () => void;
   onSelectMessage: (id: number) => void;
-  onToggleFavorite: (id: number, e: MouseEvent) => void;
   onShare: (id: number, e: MouseEvent) => void;
 }
 
 export function LightboxModal({
   activeMessage,
   messages,
-  favorites,
   onClose,
   onSelectMessage,
-  onToggleFavorite,
   onShare,
 }: LightboxModalProps) {
   const [zoom, setZoom] = useState(1);
@@ -58,7 +51,6 @@ export function LightboxModal({
     : -1;
 
   const totalCount = messages.length;
-  const isFavorite = activeMessage ? favorites.includes(activeMessage.id) : false;
 
   // Reset zoom & pan when active message changes
   useEffect(() => {
@@ -76,7 +68,7 @@ export function LightboxModal({
     }
   }, [activeMessage?.id]);
 
-  // Smart Preload adjacent images
+  // Preload adjacent images
   useEffect(() => {
     if (activeMessage) {
       const prevId = activeMessage.id > 1 ? activeMessage.id - 1 : null;
@@ -96,7 +88,6 @@ export function LightboxModal({
     if (currentIndex < totalCount - 1) {
       onSelectMessage(messages[currentIndex + 1].id);
     } else {
-      // Loop back to start if in slideshow
       if (isSlideshowPlaying) {
         onSelectMessage(messages[0].id);
       }
@@ -125,12 +116,10 @@ export function LightboxModal({
     if (!activeMessage) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't trigger if user is typing in an input
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
 
       switch (e.key) {
         case 'ArrowRight':
-          // In RTL, ArrowRight moves to Previous, ArrowLeft moves to Next
           handlePrev();
           break;
         case 'ArrowLeft':
@@ -166,7 +155,6 @@ export function LightboxModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeMessage, handleNext, handlePrev, onClose]);
 
-  // Fullscreen API toggle
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
       containerRef.current?.requestFullscreen().catch(() => {});
@@ -177,7 +165,6 @@ export function LightboxModal({
     }
   };
 
-  // Zoom controls
   const zoomIn = () => setZoom((prev) => Math.min(prev + 0.5, 3.5));
   const zoomOut = () => {
     setZoom((prev) => {
@@ -191,7 +178,6 @@ export function LightboxModal({
     setPan({ x: 0, y: 0 });
   };
 
-  // Pan / Drag handlers when zoomed
   const handleMouseDown = (e: React.MouseEvent) => {
     if (zoom > 1) {
       setIsDragging(true);
@@ -210,7 +196,6 @@ export function LightboxModal({
 
   const handleMouseUp = () => setIsDragging(false);
 
-  // Mobile Touch Swipe Handling
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length === 1) {
       touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -223,13 +208,10 @@ export function LightboxModal({
     const diffX = touchStartRef.current.x - touchEnd.clientX;
     const diffY = touchStartRef.current.y - touchEnd.clientY;
 
-    // Minimum swipe threshold (50px horizontal, with low vertical)
     if (Math.abs(diffX) > 50 && Math.abs(diffY) < 80) {
       if (diffX > 0) {
-        // Swiped Left -> Next in RTL
         handleNext();
       } else {
-        // Swiped Right -> Prev in RTL
         handlePrev();
       }
     }
@@ -245,7 +227,6 @@ export function LightboxModal({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      
       {/* Top Header Controls Bar */}
       <div className="relative z-20 flex items-center justify-between px-4 sm:px-6 py-3 border-b border-neutral-800/80 bg-neutral-950/80 backdrop-blur-md">
         
@@ -256,12 +237,12 @@ export function LightboxModal({
               <span className="text-xs sm:text-sm font-bold font-mono text-amber-400">
                 #{activeMessage.indexFormatted}
               </span>
-              <span className="text-xs text-neutral-300 font-semibold font-display">
+              <span className="text-xs text-neutral-200 font-semibold font-display">
                 رسالة رقم {activeMessage.id}
               </span>
             </div>
-            <span className="text-[11px] text-neutral-400">
-              {activeMessage.year} • {activeMessage.stage}
+            <span className="text-[11px] text-neutral-400 font-sans">
+              أرشيف الأثر النافع
             </span>
           </div>
 
@@ -284,8 +265,8 @@ export function LightboxModal({
           </div>
         </div>
 
-        {/* Right: Actions (Zoom, Slideshow, Favorite, Share, Fullscreen, Close) */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        {/* Right: Actions (Zoom, Slideshow, Share, Fullscreen, Close) */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           
           {/* Zoom controls */}
           <div className="hidden sm:flex items-center p-1 rounded-xl bg-neutral-900 border border-neutral-800 text-xs">
@@ -340,19 +321,6 @@ export function LightboxModal({
             </select>
           )}
 
-          {/* Favorite Button */}
-          <button
-            onClick={(e) => onToggleFavorite(activeMessage.id, e)}
-            className={`p-2 rounded-xl border transition-all ${
-              isFavorite
-                ? 'bg-rose-950/60 border-rose-500/60 text-rose-400'
-                : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-rose-400 border-neutral-800'
-            }`}
-            title={isFavorite ? 'إزالة من المفضلة' : 'حفظ في المفضلة'}
-          >
-            <Heart className={`w-4 h-4 ${isFavorite ? 'fill-rose-500' : ''}`} />
-          </button>
-
           {/* Share Button */}
           <button
             onClick={(e) => onShare(activeMessage.id, e)}
@@ -391,7 +359,6 @@ export function LightboxModal({
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
       >
-        
         {/* Navigation Arrow Previous (RTL: Right Arrow) */}
         {currentIndex > 0 && (
           <button
